@@ -3,6 +3,13 @@
 
 **Repositorio Oficial en GitHub:** [https://github.com/NOAH04-AFK/livestreaming-uml-springboot](https://github.com/NOAH04-AFK/livestreaming-uml-springboot)
 
+### Integrantes del Grupo
+- **Jose Pumagaulli**
+- **Jhon Lambert**
+- **Jordy Comina**
+- **Sebastian Minda**
+- **Pablo Fernandez**
+
 Este proyecto (`livestreaming-uml-springboot`) resuelve el escenario de **Modelado de Software (Diseño → Implementación)** para una plataforma de próxima generación de **Live Streaming** (Web y App Móvil) implementada en **Java 17 con Spring Boot 3.2**, manteniendo correspondencia directa 1 a 1 con los diagramas UML elaborados en **draw.io**.
 
 Incluye capacidades en tiempo real para **transmisión de audio y video**, **chat en vivo con texto enriquecido**, **canales y suscripciones (`FREE`, `PREMIUM`, `VIP`)**, **generación automática de VODs (Videos On Demand)**, **herramientas para creación de contenido**, integración publicitaria con **Google Ads** (`GoogleAdsAdapter`), mensajería **Apache Kafka** bajo el patrón **Publish-Subscribe**, **Lago de Datos Clusterizado (Cloud Data Lake)** y auto-escalado dinámico de contenedores **Kubernetes (`KubernetesAutoScaler` HPA)**.

@@ -69,10 +69,110 @@
     }
     .diagram-frame svg {
       max-width: 100%;
-      max-height: 252mm;
+      max-height: 244mm;
       width: auto;
       height: auto;
       display: block;
+    }
+    .team-strip {
+      font-size: 12px;
+      color: #1E293B;
+      margin-top: 3px;
+    }
+    .team-strip strong {
+      color: #8B0029;
+    }
+    .cover-page {
+      justify-content: space-between;
+      border: 2px solid #8B0029;
+      border-radius: 12px;
+      padding: 22mm 26mm;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F7 100%);
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #8B0029;
+      padding-bottom: 14px;
+    }
+    .cover-uni {
+      font-size: 16px;
+      font-weight: 800;
+      color: #8B0029;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .cover-center {
+      text-align: center;
+      margin: auto 0;
+    }
+    .cover-tag {
+      display: inline-block;
+      background: #FEE2E2;
+      color: #8B0029;
+      border: 1px solid #FCA5A5;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .cover-main-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .cover-subtitle {
+      font-size: 17px;
+      color: #475569;
+      max-width: 860px;
+      margin: 0 auto 28px;
+      line-height: 1.5;
+    }
+    .members-box {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-top: 4px solid #8B0029;
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .members-box h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #8B0029;
+      margin-bottom: 12px;
+    }
+    .members-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+    }
+    .member-pill {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .cover-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #CBD5E1;
+      padding-top: 12px;
+      font-size: 13px;
+      color: #475569;
     }
     .grid-2 {
       display: grid;
@@ -129,12 +229,45 @@
 </head>
 <body>
 
-  <!-- PÁGINA 1: DIAGRAMA UML ESTRUCTURAL (CLASES) -->
+  <!-- PORTADA OFICIAL CON INTEGRANTES DEL GRUPO -->
+  <section class="page cover-page">
+    <div class="cover-top">
+      <div class="cover-uni">Facultad de Ingeniería y Ciencias Aplicadas • Modelado de Software</div>
+      <div class="badge-udla">Taller UML • Diseño → Implementación</div>
+    </div>
+
+    <div class="cover-center">
+      <div class="cover-tag">Modelado en draw.io + Implementación en Java 17 &amp; Spring Boot 3.2</div>
+      <h1 class="cover-main-title">Plataforma de Próxima Generación de Live Streaming<br/>(Web &amp; App Móvil en Tiempo Real)</h1>
+      <p class="cover-subtitle">
+        Diseño Estructural (Diagrama de Clases UML) y Comportamental (Diagrama de Secuencia UML) integrando Transmisión A/V, Chat Enriquecido, Canales, Suscripciones, VODs, Google Ads, Apache Kafka (Publish-Subscribe), Clustered Data Lake y Contenedores Kubernetes con Auto-Escalado.
+      </p>
+
+      <div class="members-box">
+        <h3>Integrantes del Grupo</h3>
+        <div class="members-grid">
+          <div class="member-pill">Jose Pumagaulli</div>
+          <div class="member-pill">Jhon Lambert</div>
+          <div class="member-pill">Jordy Comina</div>
+          <div class="member-pill">Sebastian Minda</div>
+          <div class="member-pill">Pablo Fernandez</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div><strong>Herramienta UML:</strong> draw.io (<code>Modelado_UML_LiveStreaming_Completo.drawio</code>)</div>
+      <div><strong>Código Fuente (GitHub):</strong> <code>https://github.com/NOAH04-AFK/livestreaming-uml-springboot</code></div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 2: DIAGRAMA UML ESTRUCTURAL (CLASES) -->
   <section class="page">
     <div class="header-bar">
       <div>
         <div class="doc-title">1. Diagrama UML Estructural — Diagrama de Clases</div>
         <div class="doc-sub">Herramienta: draw.io (<code>Modelado_UML_LiveStreaming_Completo.drawio</code>) • Caso: Plataforma de Live Streaming Web &amp; App Móvil</div>
+        <div class="team-strip"><strong>Integrantes:</strong> Jose Pumagaulli • Jhon Lambert • Jordy Comina • Sebastian Minda • Pablo Fernandez</div>
       </div>
       <div class="badge-udla">Modelado de Software • Diseño → Implementación</div>
     </div>
@@ -581,12 +714,13 @@
     </div>
   </section>
 
-  <!-- PÁGINA 2: DIAGRAMA UML COMPORTAMENTAL (SECUENCIA) -->
+  <!-- PÁGINA 3: DIAGRAMA UML COMPORTAMENTAL (SECUENCIA) -->
   <section class="page">
     <div class="header-bar">
       <div>
         <div class="doc-title">2. Diagrama UML Comportamental — Diagrama de Secuencia</div>
         <div class="doc-sub">Herramienta: draw.io (<code>Modelado_UML_LiveStreaming_Completo.drawio</code>) • Ciclo Completo: Directo A/V, Google Ads, Kafka Pub/Sub, Data Lake, Kubernetes HPA y VOD</div>
+        <div class="team-strip"><strong>Integrantes:</strong> Jose Pumagaulli • Jhon Lambert • Jordy Comina • Sebastian Minda • Pablo Fernandez</div>
       </div>
       <div class="badge-udla">Modelado de Software • Diseño → Implementación</div>
     </div>
@@ -855,12 +989,13 @@
     </div>
   </section>
 
-  <!-- PÁGINA 3: MATRIZ DE TRAZABILIDAD DISEÑO UML <-> IMPLEMENTACIÓN DE SOFTWARE -->
+  <!-- PÁGINA 4: MATRIZ DE TRAZABILIDAD DISEÑO UML <-> IMPLEMENTACIÓN DE SOFTWARE -->
   <section class="page">
     <div class="header-bar">
       <div>
         <div class="doc-title">3. Trazabilidad entre el Modelado UML (Diseño) y la Programación (Implementación)</div>
-        <div class="doc-sub">Correspondencia directa 1 a 1 entre paquetes, clases, interfaces, patrones de diseño y métodos implementados en el código fuente</div>
+        <div class="doc-sub">Correspondencia directa 1 a 1 entre paquetes, clases, interfaces, patrones de diseño y métodos implementados en Java 17 + Spring Boot</div>
+        <div class="team-strip"><strong>Integrantes:</strong> Jose Pumagaulli • Jhon Lambert • Jordy Comina • Sebastian Minda • Pablo Fernandez</div>
       </div>
       <div class="badge-udla">Facultad de Ingeniería y Ciencias Aplicadas</div>
     </div>
