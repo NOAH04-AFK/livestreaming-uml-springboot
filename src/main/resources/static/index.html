@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextGen Live Streaming Cloud — Demo Funcional UML</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- BARRA SUPERIOR: CLIENTE WEB / APP MÓVIL + PERFIL DE USUARIO + ENLACE PDF UML -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="live-dot"></span>
+      <div>
+        <h1>StreamPulse <span>NextGen Cloud</span></h1>
+        <p>Backend Java 17 + Spring Boot 3.2 • Modelado UML (draw.io) → Implementación OOP</p>
+      </div>
+    </div>
+
+    <div class="platform-switcher" role="group" aria-label="Modo ClientePlataforma">
+      <button id="btnModeWeb" class="mode-btn active" type="button">🖥 ClienteWeb (Desktop)</button>
+      <button id="btnModeMobile" class="mode-btn" type="button">📱 ClienteAppMovil (Nativo)</button>
+    </div>
+
+    <div class="topbar-Controls">
+      <label class="user-select-wrap">
+        <span>Sesión Activa:</span>
+        <select id="userSelector">
+          <option value="usr_viewer_free">👤 Mateo_Viewer (Plan FREE • Con Google Ads)</option>
+          <option value="usr_viewer_vip">💜 Sofia_ProSub (Plan PREMIUM • Sin Anuncios)</option>
+          <option value="usr_streamer_01">🎥 AlexCloudDev (CreadorContenido / Streamer)</option>
+        </select>
+      </label>
+      <a href="/diagramas-pdf" target="_blank" class="pdf-link-btn">📄 Diagramas UML (PDF)</a>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL ADAPTATIVO (WEB DESKTOP O MARCO DE APP MÓVIL NATIVA) -->
+  <div id="appShell" class="app-shell web-mode">
+    <div class="mobile-notch" aria-hidden="true">
+      <span>9:41 • 5G Live</span>
+      <span>ClienteAppMovil Nativo • iOS/Android</span>
+    </div>
+
+    <main class="workspace-grid">
+      <!-- COLUMNA IZQUIERDA: CANALES, SUSCRIPCIONES Y CATÁLOGO DE VODS -->
+      <aside class="panel sidebar-left">
+        <div class="panel-header">
+          <h2>📺 Canales &amp; Suscripciones</h2>
+          <button id="btnToggleNewChannel" class="btn-mini" type="button">+ Crear Canal</button>
+        </div>
+
+        <form id="formNewChannel" class="collapsible-form hidden">
+          <input id="inpChannelName" type="text" placeholder="Nombre del nuevo canal..." required />
+          <select id="inpChannelCat">
+            <option value="Tecnologia">Tecnología &amp; Cloud</option>
+            <option value="Gaming">Gaming &amp; Esports</option>
+            <option value="General">Entretenimiento General</option>
+          </select>
+          <button type="submit" class="btn-primary">Guardar Canal</button>
+        </form>
+
+        <div id="channelsList" class="channels-list"></div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-header">
+          <h2>🎬 Catálogo VODs (Data Lake)</h2>
+          <span id="vodCountBadge" class="badge">0</span>
+        </div>
+        <p class="hint-text">Generados automáticamente por <code>TransmisionEnVivo.generarVOD()</code></p>
+        <div id="vodsList" class="vods-list"></div>
+      </aside>
+
+      <!-- COLUMNA CENTRAL: REPRODUCTOR A/V EN TIEMPO REAL, GOOGLE ADS Y HERRAMIENTAS DE CREACIÓN -->
+      <section class="panel center-stage">
+        <div class="player-wrapper">
+          <canvas id="streamCanvas" width="960" height="500"></canvas>
+          <video id="webcamVideo" autoplay playsinline muted class="hidden"></video>
+
+          <!-- HUD Superior sobre el Video -->
+          <div class="player-hud-top">
+            <span id="streamStatusBadge" class="status-pill live">● EN VIVO 1080p60</span>
+            <span id="clientClassBadge" class="status-pill tech">ClienteWeb • WebRTC/HLS</span>
+            <span id="viewerCountBadge" class="status-pill viewers">👁 50 espectadores</span>
+            <span id="bitrateBadge" class="status-pill tech">⚡ 6500 kbps • H.264/AAC</span>
+          </div>
+
+          <!-- Overlays dinámicos de HerramientaCreacionContenido -->
+          <div id="overlaysContainer" class="overlays-container"></div>
+
+          <!-- Banner / Pre-Roll de Google Ads Adapter -->
+          <div id="googleAdOverlay" class="google-ad-overlay hidden">
+            <div class="ad-tag">Anuncio • Google Ads IMA SDK (<span id="adFormatText">PRE_ROLL</span>)</div>
+            <h3 id="adAdvertiserText">Google Cloud Platform</h3>
+            <p id="adCampaignText">Escala tu Arquitectura Live Streaming con Kubernetes y Apache Kafka</p>
+            <div class="ad-footer">
+              <span id="adCpmText">CPM: $14.00 USD</span>
+              <div class="ad-actions">
+                <button id="btnSubscribeFromAd" type="button" class="btn-gold">⭐ Suscribirse PREMIUM (Quitar Ads)</button>
+                <button id="btnCloseAd" type="button" class="btn-ghost">Saltar en <span id="adCountdown">5</span>s</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Controles del Stream + Audio/Cámara Real -->
+        <div class="stream-info-bar">
+          <div>
+            <h2 id="activeStreamTitle">Cargando transmisión...</h2>
+            <p id="activeStreamMeta">Canal • Categoría • Fragmentos A/V</p>
+          </div>
+          <div class="stream-quick-actions">
+            <button id="btnToggleAudio" type="button" class="btn-secondary">🔊 Audio Sintetizado: OFF</button>
+            <button id="btnToggleWebcam" type="button" class="btn-secondary">📷 Cámara WebRTC Real</button>
+            <button id="btnTriggerAd" type="button" class="btn-warning">📢 Probar Google Ads</button>
+            <button id="btnAutoPulse" type="button" class="btn-active-pulse">📡 Ingesta A/V Auto: ON</button>
+          </div>
+        </div>
+
+        <!-- Suscripción Rápida al Canal Activo -->
+        <div class="subscription-strip">
+          <div>
+            <strong>Estado de Suscripción (<code id="subCurrentPlan">FREE</code>):</strong>
+            <span id="subStatusDesc">Recibes anuncios de Google Ads. Suscríbete para acceso directo sin publicidad.</span>
+          </div>
+          <div class="sub-buttons">
+            <button type="button" class="btn-sub-tier" data-plan="FREE">Plan FREE ($0)</button>
+            <button type="button" class="btn-sub-tier premium" data-plan="PREMIUM">⭐ Suscripción PREMIUM ($4.99)</button>
+            <button type="button" class="btn-sub-tier vip" data-plan="VIP">👑 Suscripción VIP ($9.99)</button>
+          </div>
+        </div>
+
+        <!-- Herramientas para Creación de Contenido + Ciclo de Vida del Directo -->
+        <div class="creator-tools-box">
+          <div class="tools-header">
+            <h3>🛠 HerramientaCreacionContenido &amp; Control de Transmisión</h3>
+            <div class="lifecycle-btns">
+              <button id="btnStartNewStream" type="button" class="btn-success">🔴 Iniciar Nuevo Directo</button>
+              <button id="btnEndStreamVod" type="button" class="btn-danger">⏹ Finalizar y Generar VOD</button>
+            </div>
+          </div>
+
+          <div class="tools-controls">
+            <div class="tool-group">
+              <label>Cambiar Escena en Vivo:</label>
+              <div class="btn-row">
+                <button type="button" class="btn-scene" data-scene="Estudio Principal 1080p60">🎙 Estudio</button>
+                <button type="button" class="btn-scene" data-scene="Gameplay Ultra 60FPS">🎮 Gameplay</button>
+                <button type="button" class="btn-scene" data-scene="Live Coding Arquitectura Cloud">💻 Live Coding</button>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <label>Inyectar Overlay en Pantalla:</label>
+              <div class="overlay-input-row">
+                <input id="inpOverlayText" type="text" placeholder="Texto del overlay en vivo..." value="¡Meta de 500 suscriptores activa!" />
+                <button id="btnApplyOverlay" type="button" class="btn-secondary">Aplicar Overlay</button>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <label>Clips Instantáneos:</label>
+              <button id="btnCreateClip" type="button" class="btn-primary">✂ Crear Clip de 30s</button>
+            </div>
+          </div>
+
+          <div id="clipsStrip" class="clips-strip"></div>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: CHAT EN VIVO CON TEXTO ENRIQUECIDO -->
+      <aside class="panel sidebar-right">
+        <div class="panel-header">
+          <h2>💬 Chat en Vivo (Rich Text)</h2>
+          <span class="badge kafka-badge">Kafka: stream.chat</span>
+        </div>
+        <p class="hint-text">Soporta <code>**negrita**</code>, <code>*cursiva*</code>, <code>`código`</code>, menciones <code>@user</code> y emotes</p>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="emote-bar">
+          <button type="button" class="emote-btn" data-emote=" 🔥 ">🔥</button>
+          <button type="button" class="emote-btn" data-emote=" 🚀 ">🚀</button>
+          <button type="button" class="emote-btn" data-emote=" 🎮 ">🎮</button>
+          <button type="button" class="emote-btn" data-emote=" 💜 ">💜</button>
+          <button type="button" class="emote-btn" data-emote=" ⭐ ">⭐</button>
+          <button type="button" class="emote-btn" data-emote=" **GG!** ">**GG!**</button>
+        </div>
+
+        <form id="formChat" class="chat-form">
+          <input id="inpChatText" type="text" placeholder="Escribe un mensaje enriquecido..." autocomplete="off" required />
+          <button type="submit" class="btn-primary">Enviar</button>
+        </form>
+      </aside>
+    </main>
+
+    <!-- PANEL INFERIOR DE INFRAESTRUCTURA CLOUD EN TIEMPO REAL -->
+    <section class="cloud-telemetry-grid">
+      <!-- 1. APACHE KAFKA PUBLISH-SUBSCRIBE -->
+      <div class="panel cloud-card kafka-card">
+        <div class="panel-header">
+          <h3>📨 Apache Kafka Broker (Patrón Publish-Subscribe)</h3>
+          <span id="kafkaTotalBadge" class="badge">0 eventos</span>
+        </div>
+        <div id="kafkaTopicsRow" class="topics-pills"></div>
+        <div id="kafkaEventFeed" class="event-log-list"></div>
+      </div>
+
+      <!-- 2. CLUSTERED DATA LAKE MULTI-ESTRUCTURADO -->
+      <div class="panel cloud-card datalake-card">
+        <div class="panel-header">
+          <h3>🗄 Lago de Datos Clusterizado (Cloud Data Lake)</h3>
+          <span id="datalakeStorageBadge" class="badge">0 MB</span>
+        </div>
+        <div id="datalakeCounters" class="datalake-metrics"></div>
+        <div class="ads-telemetry-mini">
+          <strong>💰 Monetización GoogleAdsAdapter:</strong>
+          <span id="adsMetricsText">0 impresiones • $0.0000 USD</span>
+        </div>
+      </div>
+
+      <!-- 3. KUBERNETES AUTO-SCALER (HPA) & PODS CONTENEDORES -->
+      <div class="panel cloud-card k8s-card">
+        <div class="panel-header">
+          <h3>☸ Contenedores Kubernetes (HPA Auto-Escalado)</h3>
+          <span id="k8sReplicasBadge" class="badge">2 Pods</span>
+        </div>
+        <div class="k8s-actions">
+          <button id="btnSpikeLoad" type="button" class="btn-warning">📈 Simular Pico (+300 Espectadores)</button>
+          <button id="btnDropLoad" type="button" class="btn-secondary">📉 Reducir Tráfico (-250)</button>
+        </div>
+        <div id="k8sPodsGrid" class="pods-grid"></div>
+        <div id="k8sScaleHistory" class="scale-history"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

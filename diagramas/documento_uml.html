@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modelado de Software UML — Plataforma NextGen Live Streaming</title>
+  <style>
+    @page {
+      size: A3 landscape;
+      margin: 8mm 10mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 100%;
+      height: 278mm;
+      page-break-after: always;
+      page-break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #8B0029;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .badge-udla {
+      background: #8B0029;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.7px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .doc-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .doc-sub {
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .diagram-frame {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 4px;
+      background: #FFFFFF;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .diagram-frame svg {
+      max-width: 100%;
+      max-height: 252mm;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .card {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #F8FAFC;
+    }
+    .card h3 {
+      font-size: 15px;
+      color: #8B0029;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 5px;
+    }
+    .card p, .card li {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1E293B;
+    }
+    .card ul { padding-left: 18px; margin-top: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 12.5px;
+    }
+    th {
+      background: #8B0029;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 9px 11px;
+      font-weight: 700;
+    }
+    td {
+      border: 1px solid #CBD5E1;
+      padding: 8px 11px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #F8FAFC; }
+    code {
+      font-family: Consolas, monospace;
+      background: #E2E8F0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 11.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PÁGINA 1: DIAGRAMA UML ESTRUCTURAL (CLASES) -->
+  <section class="page">
+    <div class="header-bar">
+      <div>
+        <div class="doc-title">1. Diagrama UML Estructural — Diagrama de Clases</div>
+        <div class="doc-sub">Herramienta: draw.io (<code>Modelado_UML_LiveStreaming_Completo.drawio</code>) • Caso: Plataforma de Live Streaming Web &amp; App Móvil</div>
+      </div>
+      <div class="badge-udla">Modelado de Software • Diseño → Implementación</div>
+    </div>
+    <div class="diagram-frame">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2320 1510" width="100%" height="auto" style="font-family:'Segoe UI',system-ui,sans-serif;background:#FFFFFF;">
+
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+    </pattern>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+  <rect width="2320" height="1510" fill="url(#grid)"/>
+  
+
+  <rect x="30" y="15" width="2260" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="1160" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">DIAGRAMA UML ESTRUCTURAL — DIAGRAMA DE CLASES (PLATAFORMA LIVE STREAMING CLOUD)</text>
+  <text x="1160" y="57" text-anchor="middle" font-size="12.5" fill="#475569">Clientes Web y App Móvil • Dominio Core (Canales, Suscripciones, Chat Enriquecido, VODs, Herramientas, Google Ads) • Apache Kafka Pub/Sub • Data Lake &amp; Kubernetes HPA</text>
+  
+
+    <g>
+      <rect x="30" y="80" width="665" height="425" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+      <path d="M 30 112 L 30 88 Q 30 80 38 80 L 687 80 Q 695 80 695 88 L 695 112 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+      <text x="44" y="101" font-size="13.5" font-weight="700" fill="#1E3A8A">«package» Capa de Presentación Multiplataforma (Web &amp; App Móvil)</text>
+    </g>
+
+    <g>
+      <rect x="30" y="545" width="665" height="440" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+      <path d="M 30 577 L 30 553 Q 30 545 38 545 L 687 545 Q 695 545 695 553 L 695 577 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+      <text x="44" y="566" font-size="13.5" font-weight="700" fill="#7F1D1D">«package» Integración de Publicidad Externa (Google Ads)</text>
+    </g>
+
+    <g>
+      <rect x="765" y="80" width="1525" height="905" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+      <path d="M 765 112 L 765 88 Q 765 80 773 80 L 2282 80 Q 2290 80 2290 88 L 2290 112 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+      <text x="779" y="101" font-size="13.5" font-weight="700" fill="#14532D">«package» Orquestación &amp; Dominio Core de Live Streaming</text>
+    </g>
+
+    <g>
+      <rect x="30" y="1045" width="875" height="435" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+      <path d="M 30 1077 L 30 1053 Q 30 1045 38 1045 L 897 1045 Q 905 1045 905 1053 L 905 1077 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+      <text x="44" y="1066" font-size="13.5" font-weight="700" fill="#78350F">«package» Streaming &amp; Mensajería (Apache Kafka Pub/Sub)</text>
+    </g>
+
+    <g>
+      <rect x="945" y="1045" width="1345" height="435" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+      <path d="M 945 1077 L 945 1053 Q 945 1045 953 1045 L 2282 1045 Q 2290 1045 2290 1053 L 2290 1077 Z" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+      <text x="959" y="1066" font-size="13.5" font-weight="700" fill="#4C1D95">«package» Infraestructura Cloud (Clustered Data Lake &amp; Kubernetes HPA)</text>
+    </g>
+<path d="M 199 335 L 199 305 L 367 305 L 367 287" fill="none" stroke="#334155" stroke-width="1.8" />
+<polygon points="367,275 374,287 360,287" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<path d="M 524 335 L 524 305 L 367 305 L 367 287" fill="none" stroke="#334155" stroke-width="1.8" />
+<polygon points="367,275 374,287 360,287" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<path d="M 550 200 L 795 200" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="785,205.5 795,200 785,194.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="611.1" y="190" width="122.80000000000001" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="672.5" y="203.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">consume API / SSE</text>
+<rect x="559" y="204" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="572" y="215" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1..*</text>
+<rect x="762" y="204" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="775" y="215" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<path d="M 1465 395 L 1465 340 L 1477 340 L 1477 292" fill="none" stroke="#334155" stroke-width="1.8" />
+<polygon points="1477,280 1484,292 1470,292" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<path d="M 1897 395 L 1897 340 L 1477 340 L 1477 292" fill="none" stroke="#334155" stroke-width="1.8" />
+<polygon points="1477,280 1484,292 1470,292" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<path d="M 1655 445 L 1685 445 L 1685 212 L 1730 212" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="1720,217.5 1730,212 1720,206.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="1649.2" y="318.5" width="71.6" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1685" y="332" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">edita con</text>
+<rect x="1664" y="449" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1677" y="460" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="1697" y="216" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1710" y="227" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<path d="M 1465 550 L 1465 640 L 1785 640 L 1785 695" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="1779.5,685 1785,695 1790.5,685" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="1586" y="630" width="78" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1625" y="643.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">administra</text>
+<rect x="1440" y="564" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1453" y="575" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="1760" y="667" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1773" y="678" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1..*</text>
+<path d="M 2080 472 L 2132 472 L 2132 695" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="2126.5,685 2132,695 2137.5,685" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="2099.4" y="573.5" width="65.2" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="2132" y="587" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">contrata</text>
+<rect x="2089" y="476" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="2102" y="487" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="2107" y="667" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="2120" y="678" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">0..*</text>
+<path d="M 1949 792 L 2005 792" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="1995,797.5 2005,792 1995,786.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="1935,792 1942,797 1949,792 1942,787" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<rect x="1944" y="796" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1957" y="807" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="1972" y="796" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1985" y="807" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">0..*</text>
+<path d="M 1621 792 L 1565 792" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="1575,786.5 1565,792 1575,797.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="1635,792 1628,787 1621,792 1628,797" fill="#334155" stroke="#334155" stroke-width="1.8"/>
+<rect x="1567.4" y="782" width="65.2" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1600" y="795.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">catálogo</text>
+<rect x="1600" y="772" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1613" y="783" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="1572" y="772" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1585" y="783" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">0..*</text>
+<path d="M 1005 320 L 1005 395" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="999.5,385 1005,395 1010.5,385" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="972.4" y="347.5" width="65.2" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1005" y="361" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">gestiona</text>
+<rect x="980" y="334" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="993" y="345" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="980" y="367" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="993" y="378" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">0..*</text>
+<path d="M 967 619 L 967 695" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="961.5,685 967,695 972.5,685" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="967,605 962,612 967,619 972,612" fill="#334155" stroke="#334155" stroke-width="1.8"/>
+<rect x="931.2" y="640" width="71.6" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="967" y="653.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">chat vivo</text>
+<rect x="942" y="619" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="955" y="630" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="942" y="667" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="955" y="678" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">0..*</text>
+<path d="M 1215 520 L 1397 520 L 1397 695" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="7,5"/>
+<polyline points="1391.5,685 1397,695 1402.5,685" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="1273.4" y="510" width="65.2" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1306" y="523.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">«genera»</text>
+<path d="M 494 800 L 494 742" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="7,5"/>
+<polygon points="494,730 501,742 487,742" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<path d="M 290 882 L 169 882 L 169 760" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="7,5"/>
+<polyline points="174.5,770 169,760 163.5,770" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="136.4" y="811" width="65.2" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="169" y="824.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">«provee»</text>
+<path d="M 795 255 L 735 255 L 735 662 L 678 662" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="688,656.5 678,662 688,667.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="689.6" y="445" width="90.80000000000001" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="735" y="458.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">monetiza vía</text>
+<rect x="760" y="235" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="773" y="246" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="685" y="642" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="698" y="653" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<path d="M 795 292 L 712 292 L 712 1015 L 272 1015 L 272 1095" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="266.5,1085 272,1095 277.5,1085" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="419.4" y="1005" width="161.20000000000002" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="500" y="1018.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">publica eventos Pub/Sub</text>
+<rect x="760" y="272" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="773" y="283" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="247" y="1067" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="260" y="1078" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<path d="M 504 1180 L 555 1180" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="545,1185.5 555,1180 545,1174.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="490,1180 497,1185 504,1180 497,1175" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<rect x="489.9" y="1170" width="65.2" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="522.5" y="1183.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">notifica</text>
+<rect x="499" y="1184" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="512" y="1195" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="522" y="1184" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="535" y="1195" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">0..*</text>
+<path d="M 1197 1330 L 1197 1415 L 720 1415 L 720 1257" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="7,5"/>
+<polygon points="720,1245 727,1257 713,1257" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<path d="M 1687 1330 L 1687 1415 L 720 1415 L 720 1257" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="7,5"/>
+<polygon points="720,1245 727,1257 713,1257" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<path d="M 1185 605 L 1185 1095" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="7,5"/>
+<polyline points="1179.5,1085 1185,1095 1190.5,1085" fill="none" stroke="#334155" stroke-width="1.8"/>
+<rect x="1110.8" y="935" width="148.4" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1185" y="948.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">«consulta flujos VOD»</text>
+<path d="M 1919 1212 L 2000 1212" fill="none" stroke="#334155" stroke-width="1.8" />
+<polyline points="1990,1217.5 2000,1212 1990,1206.5" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="1905,1212 1912,1217 1919,1212 1912,1207" fill="#334155" stroke="#334155" stroke-width="1.8"/>
+<rect x="1910.3" y="1202" width="84.4" height="19" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1952.5" y="1215.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1E293B">auto-escala</text>
+<rect x="1914" y="1216" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1927" y="1227" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1</text>
+<rect x="1967" y="1216" width="26" height="14" rx="3" fill="#FFFFFF" opacity="0.94"/>
+<text x="1980" y="1227" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">1..*</text>
+<g filter="url(#cardShadow)">
+<rect x="185" y="125" width="365" height="150" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+<path d="M 185 163 L 185 129 Q 185 125 189 125 L 546 125 Q 550 125 550 129 L 550 163 Z" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="367.5" y="139" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«abstract»</text>
+<text x="367.5" y="155" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#0F172A">ClientePlataforma</text>
+<text x="193" y="178" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B"># idSesion: String</text>
+<text x="193" y="193.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B"># usuarioActual: Usuario</text>
+<text x="193" y="208.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B"># latenciaMs: Number</text>
+<line x1="185" y1="218.6" x2="550" y2="218.6" stroke="#1D4ED8" stroke-width="1.2"/>
+<text x="193" y="233.6" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ conectar(usuario: Usuario): Boolean</text>
+<text x="193" y="248.79999999999998" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ reproducirStream(idStream: String): Object</text>
+<text x="193" y="264" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ enviarChat(idStream: String, txt: String): MensajeChat</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="52" y="335" width="295" height="145" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<path d="M 52 363 L 52 339 Q 52 335 56 335 L 343 335 Q 347 335 347 339 L 347 363 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="199.5" y="354" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">ClienteWeb</text>
+<text x="60" y="378" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- navegador: String</text>
+<text x="60" y="393.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- soportaWebRTC: Boolean</text>
+<line x1="52" y1="403.4" x2="347" y2="403.4" stroke="#2563EB" stroke-width="1.2"/>
+<text x="60" y="418.4" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ renderizarPlayerWeb(): String</text>
+<text x="60" y="433.59999999999997" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ capturarCamaraWebRTC(): MediaStream</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="375" y="335" width="298" height="145" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+<path d="M 375 363 L 375 339 Q 375 335 379 335 L 669 335 Q 673 335 673 339 L 673 363 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<text x="524" y="354" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">ClienteAppMovil</text>
+<text x="383" y="378" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- sistemaOperativo: String</text>
+<text x="383" y="393.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- notificacionesPush: Boolean</text>
+<line x1="375" y1="403.4" x2="673" y2="403.4" stroke="#2563EB" stroke-width="1.2"/>
+<text x="383" y="418.4" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ activarModoNativoMovil(): String</text>
+<text x="383" y="433.59999999999997" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ transmitirDesdeMovil(): MediaStream</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="52" y="595" width="235" height="165" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+<path d="M 52 623 L 52 599 Q 52 595 56 595 L 283 595 Q 287 595 287 599 L 287 623 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+<text x="169.5" y="614" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">AnuncioPublicitario</text>
+<text x="60" y="638" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- idAnuncio: String</text>
+<text x="60" y="653.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- anunciante: String</text>
+<text x="60" y="668.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- formato: String</text>
+<text x="60" y="683.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- duracionSeg: Number</text>
+<text x="60" y="698.8" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- cpmUSD: Number</text>
+<line x1="52" y1="709" x2="287" y2="709" stroke="#DC2626" stroke-width="1.2"/>
+<text x="60" y="724" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ obtenerCreativo(): Object</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="310" y="595" width="368" height="135" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+<path d="M 310 633 L 310 599 Q 310 595 314 595 L 674 595 Q 678 595 678 599 L 678 633 Z" fill="#FECACA" stroke="#DC2626" stroke-width="1.5"/>
+<text x="494" y="609" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«interface»</text>
+<text x="494" y="625" text-anchor="middle" font-size="12.5" font-weight="700"  fill="#0F172A">IProveedorPublicidad</text>
+<line x1="310" y1="643" x2="678" y2="643" stroke="#DC2626" stroke-width="1.2"/>
+<text x="318" y="658" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ solicitarAnuncio(cat: String, fmt: String): AnuncioPublicitario</text>
+<text x="318" y="673.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ registrarImpresion(idAnuncio: String, idUser: String): void</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="290" y="800" width="388" height="165" rx="4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8"/>
+<path d="M 290 838 L 290 804 Q 290 800 294 800 L 674 800 Q 678 800 678 804 L 678 838 Z" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5"/>
+<text x="484" y="814" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«adapter»</text>
+<text x="484" y="830" text-anchor="middle" font-size="12.5" font-weight="700"  fill="#0F172A">GoogleAdsAdapter</text>
+<text x="298" y="853" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- idCuentaPublisher: String</text>
+<text x="298" y="868.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- endpointGoogleIma: String</text>
+<text x="298" y="883.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- impresionesTotales: Number</text>
+<text x="298" y="898.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- ingresosEstimadosUSD: Number</text>
+<line x1="290" y1="908.8" x2="678" y2="908.8" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="298" y="923.8" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ solicitarAnuncio(cat: String, fmt: String): AnuncioPublicitario</text>
+<text x="298" y="939" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ registrarImpresion(idAnuncio: String, idUser: String): void</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="795" y="125" width="450" height="195" rx="4" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+<path d="M 795 163 L 795 129 Q 795 125 799 125 L 1241 125 Q 1245 125 1245 129 L 1245 163 Z" fill="#BBF7D0" stroke="#15803D" stroke-width="1.5"/>
+<text x="1020" y="139" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«controller»</text>
+<text x="1020" y="155" text-anchor="middle" font-size="12.5" font-weight="700"  fill="#0F172A">ServicioLiveStreaming</text>
+<text x="803" y="178" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- canales: Map&lt;String, Canal&gt;</text>
+<text x="803" y="193.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- transmisionesActivas: Map&lt;String, TransmisionEnVivo&gt;</text>
+<line x1="795" y1="203.4" x2="1245" y2="203.4" stroke="#15803D" stroke-width="1.2"/>
+<text x="803" y="218.4" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ crearCanal(creador: CreadorContenido, nom: String, cat: String): Canal</text>
+<text x="803" y="233.6" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ iniciarTransmision(idCanal: String, tit: String, cal: String): TransmisionEnVivo</text>
+<text x="803" y="248.8" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ unirEspectador(idStream: String, esp: Espectador): Object</text>
+<text x="803" y="264" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ publicarMensajeChat(idStream: String, u: Usuario, txt: String): MensajeChat</text>
+<text x="803" y="279.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ finalizarTransmision(idStream: String): VideoOnDemand</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1315" y="125" width="325" height="155" rx="4" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+<path d="M 1315 163 L 1315 129 Q 1315 125 1319 125 L 1636 125 Q 1640 125 1640 129 L 1640 163 Z" fill="#BBF7D0" stroke="#15803D" stroke-width="1.5"/>
+<text x="1477.5" y="139" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«abstract»</text>
+<text x="1477.5" y="155" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#0F172A">Usuario</text>
+<text x="1323" y="178" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B"># idUsuario: String</text>
+<text x="1323" y="193.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B"># nombreUsuario: String</text>
+<text x="1323" y="208.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B"># email: String</text>
+<text x="1323" y="223.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B"># rol: String</text>
+<line x1="1315" y1="233.8" x2="1640" y2="233.8" stroke="#15803D" stroke-width="1.2"/>
+<text x="1323" y="248.8" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ autenticar(): Boolean</text>
+<text x="1323" y="264" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ obtenerPerfil(): Object</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1730" y="125" width="530" height="175" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+<path d="M 1730 153 L 1730 129 Q 1730 125 1734 125 L 2256 125 Q 2260 125 2260 129 L 2260 153 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="1995" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">HerramientaCreacionContenido</text>
+<text x="1738" y="168" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- escenaActiva: String</text>
+<text x="1738" y="183.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- overlaysActivos: List&lt;String&gt;</text>
+<text x="1738" y="198.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- clipsGenerados: List&lt;Object&gt;</text>
+<line x1="1730" y1="208.6" x2="2260" y2="208.6" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1738" y="223.6" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ cambiarEscena(nombreEscena: String): Object</text>
+<text x="1738" y="238.79999999999998" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ aplicarOverlay(tipoOverlay: String, texto: String): Object</text>
+<text x="1738" y="254" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ crearClipInstantaneo(stream: TransmisionEnVivo, seg: Number): Object</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="795" y="395" width="420" height="210" rx="4" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+<path d="M 795 423 L 795 399 Q 795 395 799 395 L 1211 395 Q 1215 395 1215 399 L 1215 423 Z" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+<text x="1005" y="414" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">TransmisionEnVivo</text>
+<text x="803" y="438" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- idStream: String</text>
+<text x="803" y="453.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- titulo: String</text>
+<text x="803" y="468.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- estado: String</text>
+<text x="803" y="483.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- bitrateKbps: Number</text>
+<text x="803" y="498.8" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- espectadoresConcurrentes: Number</text>
+<text x="803" y="514" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- fragmentosMedia: Number</text>
+<line x1="795" y1="524.2" x2="1215" y2="524.2" stroke="#15803D" stroke-width="1.2"/>
+<text x="803" y="539.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ transmitirChunkAV(tipo: String, bytes: Number, codec: String): Object</text>
+<text x="803" y="554.4000000000001" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ agregarMensajeChat(mensaje: MensajeChat): void</text>
+<text x="803" y="569.6" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ generarVOD(dataLake: DataLakeCluster): VideoOnDemand</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1275" y="395" width="380" height="155" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+<path d="M 1275 423 L 1275 399 Q 1275 395 1279 395 L 1651 395 Q 1655 395 1655 399 L 1655 423 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="1465" y="414" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">CreadorContenido</text>
+<text x="1283" y="438" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- biografia: String</text>
+<text x="1283" y="453.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- streamerVerificado: Boolean</text>
+<line x1="1275" y1="463.4" x2="1655" y2="463.4" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1283" y="478.4" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ iniciarDirecto(canal: Canal, titulo: String): TransmisionEnVivo</text>
+<text x="1283" y="493.59999999999997" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ usarHerramienta(h: HerramientaCreacionContenido, acc: String): Object</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1715" y="395" width="365" height="155" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+<path d="M 1715 423 L 1715 399 Q 1715 395 1719 395 L 2076 395 Q 2080 395 2080 399 L 2080 423 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="1897.5" y="414" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Espectador</text>
+<text x="1723" y="438" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- suscripciones: List&lt;Suscripcion&gt;</text>
+<line x1="1715" y1="448.2" x2="2080" y2="448.2" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1723" y="463.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ suscribirse(canal: Canal, plan: String): Suscripcion</text>
+<text x="1723" y="478.4" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ tieneSuscripcionActiva(idCanal: String): Boolean</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="795" y="695" width="345" height="185" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+<path d="M 795 723 L 795 699 Q 795 695 799 695 L 1136 695 Q 1140 695 1140 699 L 1140 723 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="967.5" y="714" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">MensajeChat</text>
+<text x="803" y="738" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- idMensaje: String</text>
+<text x="803" y="753.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- autorNombre: String</text>
+<text x="803" y="768.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- textoEnriquecido: String</text>
+<text x="803" y="783.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- badges: List&lt;String&gt;</text>
+<text x="803" y="798.8" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- timestamp: Date</text>
+<line x1="795" y1="809" x2="1140" y2="809" stroke="#16A34A" stroke-width="1.2"/>
+<text x="803" y="824" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ formatearRichText(): Object</text>
+<text x="803" y="839.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ serializarJSON(): String</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1230" y="695" width="335" height="195" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+<path d="M 1230 723 L 1230 699 Q 1230 695 1234 695 L 1561 695 Q 1565 695 1565 699 L 1565 723 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="1397.5" y="714" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">VideoOnDemand</text>
+<text x="1238" y="738" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- idVod: String</text>
+<text x="1238" y="753.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- titulo: String</text>
+<text x="1238" y="768.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- duracionSegundos: Number</text>
+<text x="1238" y="783.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- urlCloudStorage: String</text>
+<text x="1238" y="798.8" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- tamanoMB: Number</text>
+<text x="1238" y="814" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- visualizaciones: Number</text>
+<line x1="1230" y1="824.2" x2="1565" y2="824.2" stroke="#16A34A" stroke-width="1.2"/>
+<text x="1238" y="839.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ reproducirVOD(): Object</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1635" y="695" width="300" height="195" rx="4" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+<path d="M 1635 723 L 1635 699 Q 1635 695 1639 695 L 1931 695 Q 1935 695 1935 699 L 1935 723 Z" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+<text x="1785" y="714" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Canal</text>
+<text x="1643" y="738" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- idCanal: String</text>
+<text x="1643" y="753.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- nombre: String</text>
+<text x="1643" y="768.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- categoria: String</text>
+<text x="1643" y="783.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- totalSeguidores: Number</text>
+<line x1="1635" y1="793.8" x2="1935" y2="793.8" stroke="#15803D" stroke-width="1.2"/>
+<text x="1643" y="808.8" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ agregarSuscripcion(sub: Suscripcion): void</text>
+<text x="1643" y="824" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ registrarVOD(vod: VideoOnDemand): void</text>
+<text x="1643" y="839.1999999999999" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ listarVODs(): List&lt;VideoOnDemand&gt;</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="2005" y="695" width="255" height="195" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+<path d="M 2005 723 L 2005 699 Q 2005 695 2009 695 L 2256 695 Q 2260 695 2260 699 L 2260 723 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<text x="2132.5" y="714" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Suscripcion</text>
+<text x="2013" y="738" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- idSuscripcion: String</text>
+<text x="2013" y="753.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- nivelPlan: String</text>
+<text x="2013" y="768.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- precioMensualUSD: Number</text>
+<text x="2013" y="783.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- libreDeAnuncios: Boolean</text>
+<text x="2013" y="798.8" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- activa: Boolean</text>
+<line x1="2005" y1="809" x2="2260" y2="809" stroke="#16A34A" stroke-width="1.2"/>
+<text x="2013" y="824" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ validarBeneficios(): Boolean</text>
+<text x="2013" y="839.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ cancelar(): void</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="55" y="1095" width="435" height="235" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<path d="M 55 1133 L 55 1099 Q 55 1095 59 1095 L 486 1095 Q 490 1095 490 1099 L 490 1133 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+<text x="272.5" y="1109" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«pub-sub broker»</text>
+<text x="272.5" y="1125" text-anchor="middle" font-size="12.5" font-weight="700"  fill="#0F172A">KafkaBroker</text>
+<text x="63" y="1148" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- clusterId: String</text>
+<text x="63" y="1163.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- topicos: Map&lt;String, List&lt;Evento&gt;&gt;</text>
+<text x="63" y="1178.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- suscriptores: Map&lt;String, List&lt;ISuscriptorEventos&gt;&gt;</text>
+<text x="63" y="1193.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- totalMensajesProcesados: Number</text>
+<line x1="55" y1="1203.8" x2="490" y2="1203.8" stroke="#D97706" stroke-width="1.2"/>
+<text x="63" y="1218.8" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ crearTopico(nombre: String, particiones: Number): void</text>
+<text x="63" y="1234" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ publicar(topico: String, clave: String, payload: Object): Object</text>
+<text x="63" y="1249.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ suscribir(topico: String, sub: ISuscriptorEventos): void</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="555" y="1115" width="330" height="130" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<path d="M 555 1153 L 555 1119 Q 555 1115 559 1115 L 881 1115 Q 885 1115 885 1119 L 885 1153 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="720" y="1129" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«interface»</text>
+<text x="720" y="1145" text-anchor="middle" font-size="12.5" font-weight="700"  fill="#0F172A">ISuscriptorEventos</text>
+<line x1="555" y1="1163" x2="885" y2="1163" stroke="#D97706" stroke-width="1.2"/>
+<text x="563" y="1178" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ onEventoRecibido(topico: String, evento: Object): void</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="965" y="1095" width="465" height="235" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M 965 1133 L 965 1099 Q 965 1095 969 1095 L 1426 1095 Q 1430 1095 1430 1099 L 1430 1133 Z" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="1197.5" y="1109" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«clustered storage»</text>
+<text x="1197.5" y="1125" text-anchor="middle" font-size="12.5" font-weight="700"  fill="#0F172A">DataLakeCluster</text>
+<text x="973" y="1148" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- nombreCluster: String</text>
+<text x="973" y="1163.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- nodosCluster: Number</text>
+<text x="973" y="1178.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- registrosMultiEstructurados: List&lt;Object&gt;</text>
+<text x="973" y="1193.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- almacenamientoUsadoMB: Number</text>
+<line x1="965" y1="1203.8" x2="1430" y2="1203.8" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="973" y="1218.8" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ onEventoRecibido(topico: String, evento: Object): void</text>
+<text x="973" y="1234" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ ingestarDatoMultiEstructurado(tipo: String, fmt: String, d: Object): String</text>
+<text x="973" y="1249.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ consolidarFlujoParaVOD(idStream: String): Object</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="1470" y="1095" width="435" height="235" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M 1470 1133 L 1470 1099 Q 1470 1095 1474 1095 L 1901 1095 Q 1905 1095 1905 1099 L 1905 1133 Z" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="1687.5" y="1109" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«hpa autoscaler»</text>
+<text x="1687.5" y="1125" text-anchor="middle" font-size="12.5" font-weight="700"  fill="#0F172A">KubernetesAutoScaler</text>
+<text x="1478" y="1148" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- namespace: String</text>
+<text x="1478" y="1163.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- minPods: Number</text>
+<text x="1478" y="1178.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- maxPods: Number</text>
+<text x="1478" y="1193.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- umbralCpuPorcentaje: Number</text>
+<text x="1478" y="1208.8" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- historialEscalado: List&lt;Object&gt;</text>
+<line x1="1470" y1="1219" x2="1905" y2="1219" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="1478" y="1234" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ onEventoRecibido(topico: String, evento: Object): void</text>
+<text x="1478" y="1249.2" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ evaluarCargaYEscalar(espectadores: Number, streams: Number): Object</text>
+<text x="1478" y="1264.4" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ escalarReplicas(cantidad: Number, razon: String): void</text>
+</g>
+<g filter="url(#cardShadow)">
+<rect x="2000" y="1110" width="265" height="205" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+<path d="M 2000 1148 L 2000 1114 Q 2000 1110 2004 1110 L 2261 1110 Q 2265 1110 2265 1114 L 2265 1148 Z" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="2132.5" y="1124" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">«container»</text>
+<text x="2132.5" y="1140" text-anchor="middle" font-size="12.5" font-weight="700"  fill="#0F172A">PodContenedor</text>
+<text x="2008" y="1163" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- idPod: String</text>
+<text x="2008" y="1178.2" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- usoCpuPorcentaje: Number</text>
+<text x="2008" y="1193.4" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- memoriaMB: Number</text>
+<text x="2008" y="1208.6" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- conexionesActivas: Number</text>
+<text x="2008" y="1223.8" font-family="Consolas,'Courier New',monospace" font-size="10.3" fill="#1E293B">- estado: String</text>
+<line x1="2000" y1="1234" x2="2265" y2="1234" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="2008" y="1249" font-family="Consolas,'Courier New',monospace" font-size="10.1" fill="#0F172A">+ actualizarMetricas(carga: Number): void</text>
+</g>
+
+  <g transform="translate(535, 1285)">
+    <rect x="0" y="0" width="350" height="175" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="12" y="20" font-size="11.5" font-weight="700" fill="#0F172A">Leyenda de Notación UML 2.5 (draw.io)</text>
+    <line x1="14" y1="40" x2="65" y2="40" stroke="#334155" stroke-width="1.8"/><polygon points="75,40 65,34 65,46" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/><text x="88" y="44" font-size="10.8" fill="#334155">Herencia / Generalización (extends)</text>
+    <line x1="14" y1="66" x2="65" y2="66" stroke="#334155" stroke-width="1.8" stroke-dasharray="5,4"/><polygon points="75,66 65,60 65,72" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/><text x="88" y="70" font-size="10.8" fill="#334155">Realización de Interfaz (implements)</text>
+    <polygon points="14,92 22,87 30,92 22,97" fill="#334155" stroke="#334155"/><line x1="30" y1="92" x2="75" y2="92" stroke="#334155" stroke-width="1.8"/><text x="88" y="96" font-size="10.8" fill="#334155">Composición Fuerte (ciclo de vida)</text>
+    <polygon points="14,118 22,113 30,118 22,123" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/><line x1="30" y1="118" x2="75" y2="118" stroke="#334155" stroke-width="1.8"/><text x="88" y="122" font-size="10.8" fill="#334155">Agregación (contenedor / suscriptores)</text>
+    <line x1="14" y1="144" x2="74" y2="144" stroke="#334155" stroke-width="1.8"/><polyline points="66,139 75,144 66,149" fill="none" stroke="#334155" stroke-width="1.8"/><text x="88" y="148" font-size="10.8" fill="#334155">Asociación Dirigida / Dependencia (--&gt;)</text>
+  </g>
+</svg>
+    </div>
+  </section>
+
+  <!-- PÁGINA 2: DIAGRAMA UML COMPORTAMENTAL (SECUENCIA) -->
+  <section class="page">
+    <div class="header-bar">
+      <div>
+        <div class="doc-title">2. Diagrama UML Comportamental — Diagrama de Secuencia</div>
+        <div class="doc-sub">Herramienta: draw.io (<code>Modelado_UML_LiveStreaming_Completo.drawio</code>) • Ciclo Completo: Directo A/V, Google Ads, Kafka Pub/Sub, Data Lake, Kubernetes HPA y VOD</div>
+      </div>
+      <div class="badge-udla">Modelado de Software • Diseño → Implementación</div>
+    </div>
+    <div class="diagram-frame">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2260 1490" width="100%" height="auto" style="font-family:'Segoe UI',system-ui,sans-serif;background:#FFFFFF;">
+
+  <defs>
+    <pattern id="gridSeq" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="2260" height="1490" fill="url(#gridSeq)"/>
+  
+
+  <rect x="35" y="15" width="2185" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="1127" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">DIAGRAMA UML COMPORTAMENTAL — DIAGRAMA DE SECUENCIA (FLUJO EN TIEMPO REAL LIVE STREAMING)</text>
+  <text x="1127" y="57" text-anchor="middle" font-size="12.5" fill="#475569">Inicio y Auto-Escalado Kubernetes • Suscripción y Google Ads • Streaming A/V + Chat Enriquecido vía Apache Kafka Pub/Sub • Data Lake y Generación de VOD</text>
+  
+<rect x="1525" y="374" width="660" height="108" rx="4" fill="rgba(254, 243, 199, 0.22)" stroke="#D97706" stroke-width="1.8"/>
+<rect x="280" y="622" width="910" height="176" rx="4" fill="rgba(254, 226, 226, 0.18)" stroke="#DC2626" stroke-width="1.8"/>
+<line x1="280" y1="735" x2="1190" y2="735" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="7,5"/>
+<rect x="45" y="822" width="1900" height="280" rx="4" fill="rgba(219, 234, 254, 0.18)" stroke="#2563EB" stroke-width="1.8"/>
+
+    <g>
+      <line x1="115" y1="150" x2="115" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="19" y="86" width="192" height="64" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+      <text x="115" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«actor»</text>
+      <text x="115" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">creador :</text>
+      <text x="115" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">CreadorContenido</text>
+
+      <rect x="31" y="1435" width="168" height="36" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="1.3"/>
+      <text x="115" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">CreadorContenido</text>
+    </g>
+
+    <g>
+      <line x1="360" y1="150" x2="360" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="264" y="86" width="192" height="64" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+      <text x="360" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«actor»</text>
+      <text x="360" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">espectador :</text>
+      <text x="360" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">Espectador</text>
+
+      <rect x="276" y="1435" width="168" height="36" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="1.3"/>
+      <text x="360" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">Espectador</text>
+    </g>
+
+    <g>
+      <line x1="605" y1="150" x2="605" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="509" y="86" width="192" height="64" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+      <text x="605" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«Web / App Móvil»</text>
+      <text x="605" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">app :</text>
+      <text x="605" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">ClientePlataforma</text>
+
+      <rect x="521" y="1435" width="168" height="36" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.3"/>
+      <text x="605" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">ClientePlataforma</text>
+    </g>
+
+    <g>
+      <line x1="855" y1="150" x2="855" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="759" y="86" width="192" height="64" rx="5" fill="#BBF7D0" stroke="#15803D" stroke-width="1.8"/>
+      <text x="855" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«controller»</text>
+      <text x="855" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">servicio :</text>
+      <text x="855" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">ServicioLiveStreaming</text>
+
+      <rect x="771" y="1435" width="168" height="36" rx="4" fill="#BBF7D0" stroke="#15803D" stroke-width="1.3"/>
+      <text x="855" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">ServicioLiveStreaming</text>
+    </g>
+
+    <g>
+      <line x1="1105" y1="150" x2="1105" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="1009" y="86" width="192" height="64" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>
+      <text x="1105" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«IProveedorPublicidad»</text>
+      <text x="1105" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">googleAds :</text>
+      <text x="1105" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">GoogleAdsAdapter</text>
+
+      <rect x="1021" y="1435" width="168" height="36" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+      <text x="1105" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">GoogleAdsAdapter</text>
+    </g>
+
+    <g>
+      <line x1="1355" y1="150" x2="1355" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="1259" y="86" width="192" height="64" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+      <text x="1355" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«entity»</text>
+      <text x="1355" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">stream :</text>
+      <text x="1355" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">TransmisionEnVivo</text>
+
+      <rect x="1271" y="1435" width="168" height="36" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/>
+      <text x="1355" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">TransmisionEnVivo</text>
+    </g>
+
+    <g>
+      <line x1="1605" y1="150" x2="1605" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="1509" y="86" width="192" height="64" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+      <text x="1605" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«Pub/Sub Broker»</text>
+      <text x="1605" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">kafka :</text>
+      <text x="1605" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">KafkaBroker</text>
+
+      <rect x="1521" y="1435" width="168" height="36" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+      <text x="1605" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">KafkaBroker</text>
+    </g>
+
+    <g>
+      <line x1="1855" y1="150" x2="1855" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="1759" y="86" width="192" height="64" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+      <text x="1855" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«Clustered Lake»</text>
+      <text x="1855" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">dataLake :</text>
+      <text x="1855" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">DataLakeCluster</text>
+
+      <rect x="1771" y="1435" width="168" height="36" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.3"/>
+      <text x="1855" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">DataLakeCluster</text>
+    </g>
+
+    <g>
+      <line x1="2105" y1="150" x2="2105" y2="1435" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,5"/>
+      <rect x="2009" y="86" width="192" height="64" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+      <text x="2105" y="104" text-anchor="middle" font-size="10.2" font-style="italic" fill="#334155">«K8s HPA»</text>
+      <text x="2105" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">k8s :</text>
+      <text x="2105" y="139" text-anchor="middle" font-size="11.5" font-weight="700" text-decoration="underline" fill="#0F172A">KubernetesAutoScaler</text>
+
+      <rect x="2021" y="1435" width="168" height="36" rx="4" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.3"/>
+      <text x="2105" y="1457" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">KubernetesAutoScaler</text>
+    </g>
+<rect x="108" y="205" width="14" height="995" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="1.4"/>
+<rect x="353" y="545" width="14" height="545" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="1.4"/>
+<rect x="598" y="210" width="14" height="60" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="598" y="548" width="14" height="62" rx="2" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="848" y="250" width="14" height="265" rx="2" fill="#BBF7D0" stroke="#15803D" stroke-width="1.4"/>
+<rect x="848" y="590" width="14" height="195" rx="2" fill="#BBF7D0" stroke="#15803D" stroke-width="1.4"/>
+<rect x="848" y="988" width="14" height="57" rx="2" fill="#BBF7D0" stroke="#15803D" stroke-width="1.4"/>
+<rect x="848" y="1128" width="14" height="237" rx="2" fill="#BBF7D0" stroke="#15803D" stroke-width="1.4"/>
+<rect x="1098" y="658" width="14" height="60" rx="2" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4"/>
+<rect x="1348" y="295" width="14" height="35" rx="2" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+<rect x="1348" y="860" width="14" height="62" rx="2" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+<rect x="1348" y="1215" width="14" height="107" rx="2" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+<rect x="1598" y="338" width="14" height="132" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<rect x="1598" y="902" width="14" height="186" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<rect x="1598" y="1348" width="14" height="62" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<rect x="1848" y="408" width="14" height="32" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<rect x="1848" y="1070" width="14" height="26" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<rect x="1848" y="1260" width="14" height="58" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<rect x="2098" y="448" width="14" height="32" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+<rect x="2098" y="1390" width="14" height="32" rx="2" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+
+    <g>
+      <polygon points="1525,374 1587,374 1587,392 1577,400 1525,400" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+      <text x="1553" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">par</text>
+      <rect x="1623" y="378" width="377.6" height="19" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/>
+      <text x="1632" y="391.5" font-size="11.2" font-weight="700" font-style="italic" fill="#1E293B">[Distribución Asíncrona Publish-Subscribe en Apache Kafka]</text>
+    </g>
+
+    <g>
+      <polygon points="280,622 342,622 342,640 332,648 280,648" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+      <text x="308" y="640" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">alt</text>
+      <rect x="378" y="626" width="402.40000000000003" height="19" rx="4" fill="#FFFFFF" stroke="#DC2626" stroke-width="0.9"/>
+      <text x="387" y="639.5" font-size="11.2" font-weight="700" font-style="italic" fill="#1E293B">[Plan FREE (Sin Suscripción Premium): Monetización Google Ads]</text>
+    </g>
+<rect x="378" y="740" width="402.40000000000003" height="19" rx="4" fill="#FFFFFF" stroke="#16A34A" stroke-width="0.9"/>
+<text x="387" y="753.5" font-size="11.2" font-weight="700" font-style="italic" fill="#15803D">[Suscriptor PREMIUM / VIP Activo: Beneficio Libre de Anuncios]</text>
+
+    <g>
+      <polygon points="45,822 107,822 107,840 97,848 45,848" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+      <text x="73" y="840" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">loop</text>
+      <rect x="143" y="826" width="514" height="19" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="0.9"/>
+      <text x="152" y="839.5" font-size="11.2" font-weight="700" font-style="italic" fill="#1E293B">[Mientras estado == &quot;EN_VIVO&quot; — Streaming A/V, Chat Enriquecido e Ingesta Cloud]</text>
+    </g>
+<line x1="122" y1="215" x2="588" y2="215" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="598,215 588,209.5 588,220.5" fill="#0F172A"/>
+<rect x="213.5" y="195" width="293" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="360" y="207" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">1: iniciarDirecto(idCanal, titulo, &quot;1080p60&quot;)</text>
+<line x1="612" y1="258" x2="838" y2="258" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="848,258 838,252.5 838,263.5" fill="#0F172A"/>
+<rect x="571.1" y="238" width="317.8" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="730" y="250" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">2: iniciarTransmision(idCanal, titulo, &quot;1080p60&quot;)</text>
+<line x1="862" y1="301" x2="1338" y2="301" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="1348,301 1338,295.5 1338,306.5" fill="#0F172A"/>
+<rect x="952.3" y="281" width="305.40000000000003" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1105" y="293" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">3: «create» TransmisionEnVivo(titulo, 6000kbps)</text>
+<line x1="862" y1="344" x2="1598" y2="344" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="1589,338.5 1598,344 1589,349.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="1040.1" y="324" width="379.8" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1230" y="336" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">4: publicar(&quot;stream.lifecycle&quot;, &quot;STREAM_STARTED&quot;, metadata)</text>
+<line x1="1612" y1="416" x2="1848" y2="416" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="1839,410.5 1848,416 1839,421.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="1558.7" y="396" width="342.6" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1730" y="408" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">5: onEventoRecibido(&quot;stream.lifecycle&quot;, initPipeline)</text>
+<line x1="1612" y1="458" x2="2098" y2="458" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="2089,452.5 2098,458 2089,463.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="1683.7" y="438" width="342.6" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1855" y="450" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">6: evaluarCargaYEscalar(espectadores, streamsActivos)</text>
+<line x1="848" y1="508" x2="122" y2="508" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polyline points="131,502.5 122,508 131,513.5" fill="none" stroke="#475569" stroke-width="1.8"/>
+<rect x="329.2" y="488" width="311.6" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="485" y="500" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">7: transmisionActiva(idStream, estado=&quot;EN_VIVO&quot;)</text>
+<line x1="367" y1="552" x2="588" y2="552" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="598,552 588,546.5 588,557.5" fill="#0F172A"/>
+<rect x="345.29999999999995" y="532" width="274.40000000000003" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="482.5" y="544" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">8: abrirStreamYSuscribirse(idStream, plan)</text>
+<line x1="612" y1="595" x2="838" y2="595" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="848,595 838,589.5 838,600.5" fill="#0F172A"/>
+<rect x="602.1" y="575" width="255.8" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="730" y="587" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">9: unirEspectador(idStream, espectador)</text>
+<line x1="862" y1="668" x2="1088" y2="668" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="1098,668 1088,662.5 1088,673.5" fill="#0F172A"/>
+<rect x="824.2" y="648" width="311.6" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="980" y="660" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">10: solicitarAnuncio(categoriaCanal, &quot;PRE_ROLL&quot;)</text>
+<line x1="1098" y1="710" x2="367" y2="710" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polyline points="376,704.5 367,710 376,715.5" fill="none" stroke="#475569" stroke-width="1.8"/>
+<rect x="570.5" y="690" width="324" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="732.5" y="702" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">11: mostrarAnuncio(AnuncioPublicitario Google Ads)</text>
+<line x1="848" y1="776" x2="367" y2="776" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polyline points="376,770.5 367,776 376,781.5" fill="none" stroke="#475569" stroke-width="1.8"/>
+<rect x="448.6" y="756" width="317.8" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="607.5" y="768" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">12: accesoDirectoSinAnuncios(Suscripcion PREMIUM)</text>
+<line x1="122" y1="868" x2="1348" y2="868" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="1339,862.5 1348,868 1339,873.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="557.5" y="848" width="355" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="735" y="860" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">13: transmitirChunkAV(&quot;VIDEO_AUDIO&quot;, bytes, &quot;H264/AAC&quot;)</text>
+<line x1="1362" y1="910" x2="1598" y2="910" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="1589,904.5 1598,910 1589,915.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="1311.8" y="890" width="336.40000000000003" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1480" y="902" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">14: publicar(&quot;stream.av&quot;, idStream, chunkAudioVideo)</text>
+<line x1="1598" y1="952" x2="367" y2="952" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="376,946.5 367,952 376,957.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="839.1" y="932" width="286.8" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="982.5" y="944" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">15: entregarFlujoTiempoReal(chunkAudioVideo)</text>
+<line x1="367" y1="994" x2="838" y2="994" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="848,994 838,988.5 838,999.5" fill="#0F172A"/>
+<rect x="442.4" y="974" width="330.2" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="607.5" y="986" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">16: publicarMensajeChat(idStream, textoEnriquecido)</text>
+<line x1="862" y1="1036" x2="1598" y2="1036" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="1589,1030.5 1598,1036 1589,1041.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="1055.6" y="1016" width="348.8" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1230" y="1028" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">17: publicar(&quot;stream.chat&quot;, idStream, MensajeChatJSON)</text>
+<line x1="1612" y1="1078" x2="1848" y2="1078" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="1839,1072.5 1848,1078 1839,1083.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="1546.3" y="1058" width="367.40000000000003" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1730" y="1070" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">18: ingestarDatoMultiEstructurado(&quot;AV+RICHTEXT&quot;, payload)</text>
+<line x1="122" y1="1134" x2="838" y2="1134" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="848,1134 838,1128.5 838,1139.5" fill="#0F172A"/>
+<rect x="329.2" y="1114" width="311.6" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="485" y="1126" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">19: usarHerramienta(&quot;CREAR_CLIP_Y_OVERLAY&quot;, 30s)</text>
+<line x1="122" y1="1178" x2="838" y2="1178" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="848,1178 838,1172.5 838,1183.5" fill="#0F172A"/>
+<rect x="372.6" y="1158" width="224.8" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="485" y="1170" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">20: finalizarTransmision(idStream)</text>
+<line x1="862" y1="1222" x2="1338" y2="1222" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="1348,1222 1338,1216.5 1338,1227.5" fill="#0F172A"/>
+<rect x="1023.6" y="1202" width="162.8" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1105" y="1214" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">21: generarVOD(dataLake)</text>
+<line x1="1362" y1="1266" x2="1838" y2="1266" stroke="#0F172A" stroke-width="1.8" />
+<polygon points="1848,1266 1838,1260.5 1838,1271.5" fill="#0F172A"/>
+<rect x="1486.4" y="1246" width="237.20000000000002" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1605" y="1258" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">22: consolidarFlujoParaVOD(idStream)</text>
+<line x1="1848" y1="1310" x2="1362" y2="1310" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polyline points="1371,1304.5 1362,1310 1371,1315.5" fill="none" stroke="#475569" stroke-width="1.8"/>
+<rect x="1418.2" y="1290" width="373.6" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1605" y="1302" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">23: datosConsolidados(urlCloudStorage, duracion, tamanoMB)</text>
+<line x1="862" y1="1354" x2="1598" y2="1354" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="1589,1348.5 1598,1354 1589,1359.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="1027.7" y="1334" width="404.6" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1230" y="1346" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">24: publicar(&quot;stream.lifecycle&quot;, &quot;VOD_READY_STREAM_ENDED&quot;, vod)</text>
+<line x1="1612" y1="1398" x2="2098" y2="1398" stroke="#0369A1" stroke-width="1.8" />
+<polyline points="2089,1392.5 2098,1398 2089,1403.5" fill="none" stroke="#0369A1" stroke-width="1.8"/>
+<rect x="1683.7" y="1378" width="342.6" height="16" rx="3" fill="#FFFFFF" opacity="0.96"/>
+<text x="1855" y="1390" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">25: escalarReplicas(minPods, &quot;Scale-Down automático&quot;)</text>
+</svg>
+    </div>
+  </section>
+
+  <!-- PÁGINA 3: MATRIZ DE TRAZABILIDAD DISEÑO UML <-> IMPLEMENTACIÓN DE SOFTWARE -->
+  <section class="page">
+    <div class="header-bar">
+      <div>
+        <div class="doc-title">3. Trazabilidad entre el Modelado UML (Diseño) y la Programación (Implementación)</div>
+        <div class="doc-sub">Correspondencia directa 1 a 1 entre paquetes, clases, interfaces, patrones de diseño y métodos implementados en el código fuente</div>
+      </div>
+      <div class="badge-udla">Facultad de Ingeniería y Ciencias Aplicadas</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Resumen Arquitectónico del Escenario Resuelto</h3>
+        <ul>
+          <li><strong>Acceso Multiplataforma:</strong> Jerarquía polimórfica <code>ClientePlataforma</code> con implementaciones concretas <code>ClienteWeb</code> (WebRTC/HTML5) y <code>ClienteAppMovil</code> (iOS/Android nativo).</li>
+          <li><strong>Capacidades Funcionales Core:</strong> Transmisión de Audio/Video en tiempo real (<code>TransmisionEnVivo</code>), Chat en vivo con texto enriquecido y badges (<code>MensajeChat</code>), gestión de <code>Canal</code>, niveles de <code>Suscripcion</code> (FREE, PREMIUM, VIP), generación automática de <code>VideoOnDemand</code> (VOD) y <code>HerramientaCreacionContenido</code> (clips, escenas y overlays).</li>
+          <li><strong>Monetización Publicitaria:</strong> Patrón <em>Adapter</em> mediante la interfaz <code>IProveedorPublicidad</code> y la clase <code>GoogleAdsAdapter</code> para servir anuncios <code>AnuncioPublicitario</code> pre-roll/mid-roll a usuarios gratuitos y eximir a suscriptores Premium.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Infraestructura Cloud, Streaming y Auto-Escalado</h3>
+        <ul>
+          <li><strong>Apache Kafka (Patrón Publish-Subscribe):</strong> <code>KafkaBroker</code> e interfaz <code>ISuscriptorEventos</code> gestionan tópicos particionados en tiempo real (<code>stream.av</code>, <code>stream.chat</code>, <code>stream.ads</code>, <code>stream.lifecycle</code>) desacoplando productores y consumidores.</li>
+          <li><strong>Lago de Datos Clusterizado (Cloud Data Lake):</strong> <code>DataLakeCluster</code> suscrito a Kafka para ingerir datos multi-estructurados (fragmentos binarios de video/audio, documentos JSON de texto enriquecido del chat y telemetría) y consolidarlos al generar VODs.</li>
+          <li><strong>Contenedores Kubernetes con Auto-Escalado (HPA):</strong> <code>KubernetesAutoScaler</code> monitoriza métricas de concurrencia y CPU para escalar dinámicamente réplicas <code>PodContenedor</code> (scale-up en picos de audiencia y scale-down al cierre).</li>
+        </ul>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Paquete UML</th>
+          <th>Elemento en Diagramas UML (draw.io)</th>
+          <th>Patrón / Rol UML</th>
+          <th>Archivo de Código Fuente Implementado</th>
+          <th>Métodos Clave Relacionados (Diseño → Código)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Presentación Multiplataforma</td>
+          <td><code>ClientePlataforma</code>, <code>ClienteWeb</code>, <code>ClienteAppMovil</code></td>
+          <td>Clase Abstracta / Polimorfismo Java</td>
+          <td><code>src/main/java/.../model/client/*.java</code> &amp; <code>static/app.js</code></td>
+          <td><code>conectar()</code>, <code>reproducirStream()</code>, <code>enviarChat()</code>, <code>renderizarPlayerWeb()</code>, <code>activarModoNativoMovil()</code></td>
+        </tr>
+        <tr>
+          <td>Dominio Core</td>
+          <td><code>Usuario</code>, <code>CreadorContenido</code>, <code>Espectador</code>, <code>Canal</code>, <code>Suscripcion</code></td>
+          <td>Herencia Java (<code>extends</code>) y Agregación</td>
+          <td><code>src/main/java/.../model/domain/Usuario.java</code>, <code>Canal.java</code>, <code>Suscripcion.java</code></td>
+          <td><code>iniciarDirecto()</code>, <code>suscribirse()</code>, <code>tieneSuscripcionActiva()</code>, <code>agregarSuscripcion()</code>, <code>registrarVOD()</code></td>
+        </tr>
+        <tr>
+          <td>Dominio Streaming &amp; VOD</td>
+          <td><code>TransmisionEnVivo</code>, <code>MensajeChat</code>, <code>VideoOnDemand</code>, <code>HerramientaCreacionContenido</code></td>
+          <td>Composición Fuerte y Dependencia</td>
+          <td><code>src/main/java/.../model/domain/TransmisionEnVivo.java</code>, <code>VideoOnDemand.java</code></td>
+          <td><code>transmitirChunkAV()</code>, <code>formatearRichText()</code>, <code>crearClipInstantaneo()</code>, <code>aplicarOverlay()</code>, <code>generarVOD()</code></td>
+        </tr>
+        <tr>
+          <td>Publicidad Externa</td>
+          <td><code>IProveedorPublicidad</code>, <code>GoogleAdsAdapter</code>, <code>AnuncioPublicitario</code></td>
+          <td>Patrón Adapter (<code>@Component implements</code>)</td>
+          <td><code>src/main/java/.../infrastructure/ads/GoogleAdsAdapter.java</code></td>
+          <td><code>solicitarAnuncio(cat, fmt)</code>, <code>registrarImpresion(idAnuncio, idUser)</code></td>
+        </tr>
+        <tr>
+          <td>Mensajería Streaming</td>
+          <td><code>KafkaBroker</code>, <code>ISuscriptorEventos</code></td>
+          <td>Patrón Publish-Subscribe (<code>@FunctionalInterface</code>)</td>
+          <td><code>src/main/java/.../infrastructure/kafka/KafkaBroker.java</code></td>
+          <td><code>crearTopico()</code>, <code>publicar(topico, clave, payload)</code>, <code>suscribir(topico, sub)</code>, <code>onEventoRecibido()</code></td>
+        </tr>
+        <tr>
+          <td>Infraestructura Cloud</td>
+          <td><code>DataLakeCluster</code>, <code>KubernetesAutoScaler</code>, <code>PodContenedor</code></td>
+          <td>Beans Reactivos Spring &amp; Composición HPA</td>
+          <td><code>src/main/java/.../infrastructure/cloud/DataLakeCluster.java</code>, <code>KubernetesAutoScaler.java</code></td>
+          <td><code>ingestarDatoMultiEstructurado()</code>, <code>consolidarFlujoParaVOD()</code>, <code>evaluarCargaYEscalar()</code>, <code>escalarReplicas()</code></td>
+        </tr>
+        <tr>
+          <td>Orquestación Spring Boot</td>
+          <td><code>ServicioLiveStreaming</code>, <code>LiveStreamingRestController</code></td>
+          <td><code>@Service</code> &amp; <code>@RestController</code> + <code>SseEmitter</code></td>
+          <td><code>src/main/java/.../service/ServicioLiveStreaming.java</code> &amp; <code>controller/*.java</code></td>
+          <td><code>crearCanal()</code>, <code>iniciarTransmision()</code>, <code>unirEspectador()</code>, <code>publicarMensajeChat()</code>, <code>finalizarTransmision()</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>
